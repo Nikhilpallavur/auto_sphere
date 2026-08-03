@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug-only overlay.
+
+  `AiProviderType.CUSTOM` ("Custom / Ollama") takes a base URL the user types,
+  which for a local Ollama server is `http://192.168.x.x:11434`. Since
+  targetSdk 28 Android blocks cleartext by default, so that request dies with
+  "CLEARTEXT communication not permitted" before it leaves the device.
+
+  Cleartext is enabled here for debug builds only. Release builds keep it
+  blocked: arbitrary LAN addresses cannot be allowlisted by domain, and turning
+  cleartext on app-wide in shipped builds would weaken every other connection —
+  including Meta Graph calls that carry an access token — to support one
+  optional local provider. Release surfaces an explicit message instead
+  (see `mapIoError` in ApiCall.kt).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:usesCleartextTraffic="true"
+        tools:ignore="UnusedAttribute" />
+</manifest>

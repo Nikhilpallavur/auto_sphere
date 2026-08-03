@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- AI generation + Meta Graph API publishing are all network calls. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Post-success / needs-approval alerts. Runtime-requested on API 33+. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- WorkManager may promote the publish job to an expedited foreground worker
+         when the OS declines to run it in the background quota. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Reading user-supplied media for manual drafts (photo picker needs no
+         permission on API 33+, but older devices fall back to the picker intent). -->
+    <uses-permission
+        android:name="android.permission.READ_MEDIA_IMAGES"
+        android:minSdkVersion="33" />
+
+    <!--
+      Package visibility (Android 11 / API 30+).
+
+      Without this, `queryIntentActivities` returns nothing for browsers, so the
+      Facebook SDK cannot discover Chrome and therefore cannot pin its Custom Tab
+      to a browser package. It falls back to a bare ACTION_VIEW intent — which the
+      installed Facebook app grabs via its `m.facebook.com` deep-link catch-all,
+      fails to handle, and bounces straight back to us. The login silently does
+      nothing.
+
+      Declaring the browsable-https intent makes browsers visible again so the
+      Custom Tab opens in Chrome and completes the OAuth round trip.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".AutoSphereApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.AutoSphere"
+        tools:targetApi="33">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.AutoSphere.Splash">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Meta OAuth redirect target: autosphere://oauth/meta?code=...
+                 launchMode=singleTask + onNewIntent() means the redirect lands on
+                 the already-running Activity instead of starting a second task. -->
+            <intent-filter android:autoVerify="false">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="${metaRedirectScheme}"
+                    android:host="${metaRedirectHost}"
+                    android:pathPrefix="/meta" />
+            </intent-filter>
+        </activity>
+
+        <!-- ==== Facebook Login SDK ====================================
+             Auto-init is OFF on purpose. The SDK's ContentProvider would
+             otherwise throw at process start when no App ID is configured,
+             making a fresh checkout uninstallable. MetaAuthManager initializes
+             it lazily, only once an App ID actually exists. -->
+        <meta-data
+            android:name="com.facebook.sdk.AutoInitEnabled"
+            android:value="false" />
+        <meta-data
+            android:name="com.facebook.sdk.AutoLogAppEventsEnabled"
+            android:value="false" />
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id" />
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="@string/facebook_client_token" />
+
+        <!-- Receives the login result when the Facebook app handles the auth. -->
+        <activity
+            android:name="com.facebook.FacebookActivity"
+            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+            android:exported="false"
+            android:label="@string/app_name" />
+
+        <!-- Receives the result when login falls back to a Chrome Custom Tab. -->
+        <activity
+            android:name="com.facebook.CustomTabActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="@string/fb_login_protocol_scheme" />
+            </intent-filter>
+        </activity>
+
+        <!-- WorkManager on-demand initialization.
+             We disable the androidx.startup auto-initializer so that
+             AutoSphereApplication can supply a HiltWorkerFactory, which is what
+             lets our Workers take constructor-injected repositories. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+    </application>
+
+</manifest>

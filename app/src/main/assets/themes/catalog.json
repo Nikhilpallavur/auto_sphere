@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "themes": [
+    {
+      "id": "anime",
+      "name": "Anime",
+      "description": "Cinematic anime key visuals with a moody, atmospheric palette.",
+      "styleSuffix": "anime key visual, cel shaded, dramatic rim lighting, cinematic composition, highly detailed, 4k",
+      "captionTone": "Write like a film-still account: evocative, two short lines, no emoji spam, no hashtags in the body.",
+      "defaultHashtags": [
+        "#anime",
+        "#animeart",
+        "#animeaesthetic",
+        "#keyvisual"
+      ]
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness",
+      "description": "High-contrast training imagery with direct, motivating captions.",
+      "styleSuffix": "editorial fitness photography, dramatic side lighting, shallow depth of field, gym environment, sharp detail",
+      "captionTone": "Write like a coach who respects the reader's time: one concrete idea, plain language, no hype, no emoji.",
+      "defaultHashtags": [
+        "#fitness",
+        "#training",
+        "#strength",
+        "#gym"
+      ]
+    },
+    {
+      "id": "tech_news",
+      "name": "Tech News",
+      "description": "Clean, minimal tech visuals paired with plain-English explanations.",
+      "styleSuffix": "minimal editorial tech illustration, flat geometric shapes, restrained two-colour palette, generous negative space",
+      "captionTone": "Explain one idea plainly in under 60 words. No buzzwords, no hype, no clickbait questions.",
+      "defaultHashtags": [
+        "#tech",
+        "#technology",
+        "#developer",
+        "#software"
+      ]
+    }
+  ]
+}

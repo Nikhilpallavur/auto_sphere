@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 and below (fullBackupContent).
+
+  CRITICAL: the master key that EncryptedSharedPreferences uses lives in the
+  Android Keystore and is NOT part of a backup. If the encrypted prefs file were
+  restored onto a new device, the ciphertext would be undecryptable and every
+  read would throw. We exclude it so the user simply re-authenticates with Meta.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="autosphere_secure_prefs.xml" />
+</full-backup-content>

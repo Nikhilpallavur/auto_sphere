@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AutoSphere</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_queue">Queue</string>
+    <string name="nav_drafts">Drafts</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Account switcher (top bar) -->
+    <string name="account_context_global">Global / Default</string>
+    <string name="account_context_all_accounts">All accounts</string>
+    <string name="account_switcher_open">Switch account</string>
+    <string name="account_add">Add account</string>
+    <string name="settings_language">Language</string>
+
+    <!-- Connect Meta -->
+    <string name="connect_title">Connect an account</string>
+    <string name="connect_subtitle">AutoSphere posts on your behalf. You log in with Meta directly — we never see your password.</string>
+    <string name="connect_facebook">Continue with Facebook</string>
+    <string name="connect_instagram">Connect Instagram Business</string>
+    <string name="connect_not_configured">This build has no Meta App ID. Add autosphere.metaAppId and autosphere.metaClientToken to gradle.properties, or use Advanced below.</string>
+    <string name="connect_advanced">Advanced: connect manually with an access token</string>
+    <string name="connect_advanced_help">For developers testing before Meta App Review. Generate a token in Graph API Explorer with instagram_basic, instagram_content_publish, pages_show_list and pages_read_engagement.</string>
+    <string name="connect_choose_account">Choose where to post</string>
+    <string name="connect_choose_account_help">Only Instagram Business or Creator accounts linked to a Facebook Page can be published to.</string>
+
+    <!-- AI provider settings -->
+    <string name="ai_get_key">Get API key</string>
+    <string name="ai_paste_detected">Paste key from clipboard?</string>
+    <string name="ai_key_saved">Key saved and verified.</string>
+
+    <!-- Notification channels -->
+    <string name="channel_publish_name">Publishing</string>
+    <string name="channel_publish_description">Confirms when a post is published to Instagram or Facebook.</string>
+    <string name="channel_approval_name">Approval required</string>
+    <string name="channel_approval_description">Alerts you when generated content is waiting for your review.</string>
+    <string name="channel_errors_name">Failures</string>
+    <string name="channel_errors_description">Warns you when generation or publishing fails, or a token expires.</string>
+</resources>

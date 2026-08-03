@@ -1,0 +1,142 @@
+[versions]
+# ---- Build tooling -------------------------------------------------------
+agp = "8.9.2"
+kotlin = "2.1.20"
+ksp = "2.1.20-2.0.1"
+
+# ---- AndroidX core -------------------------------------------------------
+coreKtx = "1.15.0"
+lifecycle = "2.8.7"
+activityCompose = "1.10.1"
+composeBom = "2025.04.01"
+navigationCompose = "2.8.9"
+
+# ---- Persistence & background -------------------------------------------
+# 2.7.x is the first line that works with the KSP2 backend (KSP 2.x). On 2.6.1
+# Room's query processor crashes with "unexpected jvm signature V".
+room = "2.7.1"
+workManager = "2.10.0"
+datastore = "1.1.4"
+
+# ---- Security ------------------------------------------------------------
+# NOTE: androidx.security:security-crypto is on the deprecation path. We wrap it
+# behind our own SecureStorage interface (Step 3) so the implementation can be
+# swapped for a raw Android Keystore AES-GCM impl without touching callers.
+securityCrypto = "1.1.0-alpha06"
+
+# ---- DI ------------------------------------------------------------------
+hilt = "2.56.1"
+hiltNavigationCompose = "1.2.0"
+androidxHilt = "1.2.0"
+
+# ---- Networking & serialization -----------------------------------------
+retrofit = "2.11.0"
+okhttp = "4.12.0"
+kotlinxSerialization = "1.8.0"
+retrofitKotlinxConverter = "1.0.0"
+coil = "2.7.0"
+
+# ---- Startup & performance ----------------------------------------------
+# profileinstaller writes the baseline profile into the ART profile on first
+# run; without it a checked-in baseline-prof.txt ships but is never applied.
+profileinstaller = "1.4.1"
+benchmark = "1.3.3"
+baselineprofile = "1.3.3"
+splashscreen = "1.0.1"
+
+# ---- OAuth / browser -----------------------------------------------------
+browser = "1.8.0"
+# Facebook Login SDK: the only client-side route to a long-lived (~60 day) Meta
+# token without shipping an app secret. Uses Chrome Custom Tabs under the hood.
+facebookLogin = "17.0.2"
+
+# ---- Testing -------------------------------------------------------------
+junit = "4.13.2"
+androidxTestExt = "1.2.1"
+espresso = "3.6.1"
+coroutinesTest = "1.10.1"
+turbine = "1.2.0"
+mockk = "1.13.17"
+
+[libraries]
+# ---- AndroidX core -------------------------------------------------------
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+# ---- Compose (versions come from the BOM) -------------------------------
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+
+# ---- Room ----------------------------------------------------------------
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "room" }
+
+# ---- WorkManager ---------------------------------------------------------
+androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workManager" }
+androidx-work-testing = { group = "androidx.work", name = "work-testing", version.ref = "workManager" }
+
+# ---- DataStore (non-secret user preferences) ----------------------------
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+
+# ---- Security ------------------------------------------------------------
+androidx-security-crypto = { group = "androidx.security", name = "security-crypto", version.ref = "securityCrypto" }
+
+# ---- Hilt ----------------------------------------------------------------
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+androidx-hilt-work = { group = "androidx.hilt", name = "hilt-work", version.ref = "androidxHilt" }
+androidx-hilt-compiler = { group = "androidx.hilt", name = "hilt-compiler", version.ref = "androidxHilt" }
+
+# ---- Networking ----------------------------------------------------------
+retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+retrofit-kotlinx-serialization = { group = "com.jakewharton.retrofit", name = "retrofit2-kotlinx-serialization-converter", version.ref = "retrofitKotlinxConverter" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+
+# ---- Startup & performance ----------------------------------------------
+androidx-profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version.ref = "profileinstaller" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
+androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "benchmark" }
+androidx-test-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version = "2.3.0" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version = "1.6.2" }
+
+# ---- OAuth / Custom Tabs -------------------------------------------------
+androidx-browser = { group = "androidx.browser", name = "browser", version.ref = "browser" }
+facebook-login = { group = "com.facebook.android", name = "facebook-login", version.ref = "facebookLogin" }
+
+# ---- Testing -------------------------------------------------------------
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExt" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+# Drives the interceptor tests: real sockets, scripted responses. Asserting on
+# *request count* is the only way to prove a publish POST is never repeated.
+okhttp-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "okhttp" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+android-test = { id = "com.android.test", version.ref = "agp" }
+baselineprofile = { id = "androidx.baselineprofile", version.ref = "baselineprofile" }

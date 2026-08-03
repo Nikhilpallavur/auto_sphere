@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose owns the real theming; this is just the pre-Compose window theme
+         used for the launch window so there is no white flash on cold start. -->
+    <style name="Theme.AutoSphere" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/autosphere_window_background</item>
+    </style>
+
+    <!--
+      Launch theme, applied to the activity and swapped for Theme.AutoSphere in
+      MainActivity.onCreate via installSplashScreen().
+
+      The window background alone already avoided a white flash, but it left a
+      blank dark rectangle for the length of a cold start. The platform splash
+      API draws the app icon on that background instead, which reads as "opening"
+      rather than "frozen" — and, unlike a hand-rolled splash Activity, it costs
+      no extra Activity launch and disappears the instant the first frame is
+      ready. It never lengthens startup; it only fills time already being spent.
+    -->
+    <style name="Theme.AutoSphere.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/autosphere_window_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.AutoSphere</item>
+    </style>
+</resources>

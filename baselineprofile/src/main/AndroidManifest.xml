@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Macrobenchmark drives the app from a separate process and needs to see it
+      in the package list. On API 30+ package visibility is filtered by default,
+      so without this the generator cannot find or launch com.autosphere.app.
+    -->
+    <queries>
+        <package android:name="com.autosphere.app" />
+    </queries>
+</manifest>
